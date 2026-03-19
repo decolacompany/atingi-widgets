@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;background:transparent;padding:8px 4px}
+.card{background:#fff;border-radius:16px;border:1px solid #e8e8e8;overflow:hidden;position:relative;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
+.header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #f0f0f0}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-mark{width:26px;height:26px;border-radius:7px;background:#02CE37;display:flex;align-items:center;justify-content:center}
+.logo-name{font-size:15px;font-weight:700;color:#111;letter-spacing:-0.4px}
+.logo-name span{color:#02CE37}
+.badge{padding:4px 11px;border-radius:20px;font-size:11px;font-weight:600}
+.body{padding:16px 18px}
+.tag{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#aaa;margin-bottom:10px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.metric{background:#f8f9fa;border-radius:10px;padding:12px 13px;border:1px solid #f0f0f0}
+.metric-label{font-size:10px;color:#999;margin-bottom:4px}
+.metric-value{font-size:19px;font-weight:800}
+.metric-sub{font-size:10px;color:#bbb;margin-top:3px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.box{background:#f8f9fa;border-radius:12px;padding:14px;border:1px solid #f0f0f0}
+.dim-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.dim-row:last-child{margin-bottom:0}
+.dim-label{font-size:10px;color:#888;width:72px;flex-shrink:0}
+.dim-track{flex:1;height:6px;background:#ebebeb;border-radius:3px;overflow:hidden}
+.dim-fill{height:100%;border-radius:3px}
+.dim-score{font-size:10px;color:#aaa;width:22px;text-align:right}
+.gauge-wrap{display:flex;flex-direction:column;align-items:center}
+.gauge-label{font-size:10px;color:#999;margin-bottom:8px;font-weight:500;text-align:center}
+.gauge-pct{font-size:30px;font-weight:800;margin-top:-4px}
+.gauge-sub{font-size:10px;color:#aaa;text-align:center;margin-top:4px;line-height:1.4}
+.alert{border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start;border:1px solid}
+.alert-icon{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.alert-text{font-size:12px;color:#333;line-height:1.5}
+.steps-box{background:#f8f9fa;border-radius:12px;padding:14px;border:1px solid #f0f0f0;margin-bottom:0}
+.step-row{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #ebebeb}
+.step-row:last-child{border-bottom:none;padding-bottom:0}
+.step-num{width:20px;height:20px;border-radius:50%;background:#02CE37;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;margin-top:1px}
+.step-text{font-size:12px;color:#444;line-height:1.5}
+.blur-overlay{position:absolute;inset:0;border-radius:16px;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(255,255,255,0.2)}
+.lock-circle{width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid #02CE37;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(2,206,55,0.2)}
+.blur-title{font-size:16px;font-weight:800;color:#111;text-align:center}
+.blur-sub{font-size:12px;color:#555;text-align:center;max-width:220px;line-height:1.5}
+.blur-hint{font-size:10px;color:#aaa;text-align:center}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="header">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L12.5 12H1.5L7 1.5Z" fill="white"/></svg>
+      </div>
+      <div class="logo-name">ating<span>i</span></div>
+    </div>
+    <div class="badge" id="badge"></div>
+  </div>
+
+  <div class="body">
+    <div class="tag">Raio-X da sua operação</div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Score operacional</div>
+        <div class="metric-value" id="m-score"></div>
+        <div class="metric-sub">de 32 pontos</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Dimensões críticas</div>
+        <div class="metric-value" id="m-crit" style="color:#ef4444"></div>
+        <div class="metric-sub">precisam de atenção</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Potencial de melhoria</div>
+        <div class="metric-value" id="m-pot" style="color:#02CE37"></div>
+        <div class="metric-sub">com sistema certo</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="box">
+        <div class="tag">Por dimensão</div>
+        <div id="dims"></div>
+      </div>
+      <div class="box">
+        <div class="gauge-wrap">
+          <div class="gauge-label">Maturidade operacional</div>
+          <svg width="120" height="72" viewBox="0 0 120 72">
+            <path d="M12 68 A48 48 0 0 1 108 68" fill="none" stroke="#ebebeb" stroke-width="9" stroke-linecap="round"/>
+            <path id="garc" d="M12 68 A48 48 0 0 1 108 68" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="150"/>
+          </svg>
+          <div class="gauge-pct" id="gpct"></div>
+          <div class="gauge-sub" id="gtxt"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert" id="alert">
+      <div class="alert-icon" id="alert-icon">!</div>
+      <div class="alert-text" id="alert-text"></div>
+    </div>
+
+    <div class="steps-box">
+      <div class="tag" style="margin-bottom:8px">Seus próximos passos</div>
+      <div id="steps"></div>
+    </div>
+  </div>
+
+  <div class="blur-overlay">
+    <div class="lock-circle">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#02CE37" stroke-width="2">
+        <rect x="3" y="10" width="16" height="10" rx="2"/>
+        <path d="M7 10V7a4 4 0 0 1 8 0v3"/>
+      </svg>
+    </div>
+    <div class="blur-title">Seu Raio-X está pronto</div>
+    <div class="blur-sub">Informe seus dados para liberar o diagnóstico completo da sua operação</div>
+    <div class="blur-hint">Gratuito — sem compromisso</div>
+  </div>
+</div>
+
+<script>
+var params = new URLSearchParams(window.location.search);
+var score  = parseInt(params.get('score'))  || 12;
+var idx    = parseInt(params.get('perfil')) || 0;
+if(idx < 0 || idx > 3) idx = 0;
+
+var PERFIS = [
+  {nome:"Operação no Caos Reativo",cor:"#ef4444",bg:"#fef2f2",border:"#fca5a5",
+   crit:"5",pot:"62%",gpct:37,gtxt:"Operação no Caos Reativo",
+   dims:[{n:"Dependência",v:1},{n:"Visibilidade",v:1},{n:"Prioridade",v:2},{n:"Alinhamento",v:1},{n:"Antecipação",v:1},{n:"Centraliz.",v:2},{n:"Modelo",v:2},{n:"Gap",v:2}],
+   alert:"Gargalo principal: A operação depende de você para funcionar. Sem estrutura de prioridade e visibilidade, cada semana é um recomeço.",
+   steps:["Defina prioridades únicas visíveis para todo o time","Centralize o acompanhamento em um sistema único","Crie cadência mínima de 15 min/semana por área"]},
+  {nome:"Dependente da Liderança",cor:"#f59e0b",bg:"#fffbeb",border:"#fde68a",
+   crit:"3",pot:"47%",gpct:53,gtxt:"Dependente da Liderança",
+   dims:[{n:"Dependência",v:1},{n:"Visibilidade",v:2},{n:"Prioridade",v:2},{n:"Alinhamento",v:2},{n:"Antecipação",v:2},{n:"Centraliz.",v:3},{n:"Modelo",v:3},{n:"Gap",v:2}],
+   alert:"Gargalo principal: A execução está apoiada em você, não em processos. Isso cria um teto invisível que limita o crescimento da operação.",
+   steps:["Torne metas visíveis sem você precisar explicar","Substitua cobrança manual por alertas automáticos","Construa leitura rápida de desvio para o time"]},
+  {nome:"Com Base, mas Sem Ritmo",cor:"#f97316",bg:"#fff7ed",border:"#fed7aa",
+   crit:"2",pot:"28%",gpct:71,gtxt:"Com Base, mas Sem Ritmo",
+   dims:[{n:"Dependência",v:3},{n:"Visibilidade",v:3},{n:"Prioridade",v:3},{n:"Alinhamento",v:2},{n:"Antecipação",v:2},{n:"Centraliz.",v:3},{n:"Modelo",v:3},{n:"Gap",v:4}],
+   alert:"Gargalo principal: A base está construída. Falta cadência e previsibilidade. Os desvios aparecem tarde demais para agir bem.",
+   steps:["Padronize ciclos de acompanhamento por área","Crie indicadores que antecipam desvios — antes, não depois","Conecte prioridade, acompanhamento e indicador no mesmo fluxo"]},
+  {nome:"Pronto para Ganhar Escala",cor:"#02CE37",bg:"#f0fdf4",border:"#bbf7d0",
+   crit:"1",pot:"15%",gpct:90,gtxt:"Pronto para Ganhar Escala",
+   dims:[{n:"Dependência",v:4},{n:"Visibilidade",v:4},{n:"Prioridade",v:4},{n:"Alinhamento",v:3},{n:"Antecipação",v:3},{n:"Centraliz.",v:4},{n:"Modelo",v:4},{n:"Gap",v:3}],
+   alert:"Oportunidade principal: Crescer sem integrar metas, OKRs e KPIs em um fluxo único vai criar novo caos — em maior escala.",
+   steps:["Consolide metas, OKRs e KPIs em sistema único","Crie visibilidade antecipada para toda a liderança","Garanta que a operação dependa do sistema — não de você"]}
+];
+
+var p = PERFIS[idx];
+function dc(v){return v<=1?"#ef4444":v<=2?"#f59e0b":v<=3?"#f97316":"#02CE37"}
+
+document.getElementById('badge').textContent = '● '+p.nome;
+document.getElementById('badge').style.cssText = 'background:'+p.bg+';color:'+p.cor+';border:1px solid '+p.border;
+document.getElementById('m-score').textContent = score+'/32';
+document.getElementById('m-score').style.color = p.cor;
+document.getElementById('m-crit').textContent = p.crit;
+document.getElementById('m-pot').textContent = p.pot;
+
+var goff = 150 - Math.round((p.gpct/100)*150);
+var arc = document.getElementById('garc');
+arc.setAttribute('stroke', p.cor);
+arc.setAttribute('stroke-dashoffset', goff);
+document.getElementById('gpct').textContent = p.gpct+'%';
+document.getElementById('gpct').style.color = p.cor;
+document.getElementById('gtxt').textContent = p.gtxt;
+
+document.getElementById('dims').innerHTML = p.dims.map(function(d){
+  return '<div class="dim-row"><div class="dim-label">'+d.n+'</div>'+
+    '<div class="dim-track"><div class="dim-fill" style="width:'+(d.v/4*100)+'%;background:'+dc(d.v)+'"></div></div>'+
+    '<div class="dim-score">'+d.v+'/4</div></div>';
+}).join('');
+
+var al = document.getElementById('alert');
+al.style.background = p.bg; al.style.borderColor = p.border;
+document.getElementById('alert-icon').style.cssText = 'background:'+p.border+';color:'+p.cor;
+document.getElementById('alert-text').textContent = p.alert;
+
+document.getElementById('steps').innerHTML = p.steps.map(function(s,i){
+  return '<div class="step-row"><div class="step-num">'+(i+1)+'</div><div class="step-text">'+s+'</div></div>';
+}).join('');
+</script>
+</body>
+</html>
